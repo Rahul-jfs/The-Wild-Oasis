@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 
-const sizes = {
+const sizeStyles = {
   small: css`
     font-size: 1.2rem;
     padding: 0.4rem 0.8rem;
@@ -20,7 +20,7 @@ const sizes = {
   `,
 };
 
-const variations = {
+const variationStyles = {
   primary: css`
     color: var(--color-brand-50);
     background-color: var(--color-brand-600);
@@ -51,15 +51,11 @@ const variations = {
 const Button = styled.button`
   border: none;
   border-radius: var(--border-radius-sm);
-  box-shadow: var() (--shadow-sm);
+  box-shadow: var(--shadow-sm);
 
-  ${(props) => sizes[props.sizes]}
-  ${(props) => variations[props.variations]}
+  ${(props) => sizeStyles[props.size || props.sizes || "medium"]}
+  ${(props) =>
+    variationStyles[props.variation || props.variations || "primary"]}
 `;
-
-Button.defaultProps = {
-  sizes: "medium",
-  variations: "primary",
-};
 
 export default Button;
